@@ -1,0 +1,41 @@
+name: Publish ROZO merchant compatibility 1.0.0
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.run_attempt == 1 && github.repository == 'RozoAI/can-i-pay-with-crypto' && github.ref == 'refs/heads/main' && github.actor == 'shawnmuggle'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      id-token: write
+    steps:
+      - name: Validate and publish the reviewed manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --proto-redir '=https' -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.1/mcp-publisher_linux_amd64.tar.gz -o publisher.tar.gz
+          echo 'a06c9096dcb9727c13555b6be26c7effa707b01f06a4c561ba7a3635443cf2cc  publisher.tar.gz' | sha256sum -c -
+          tar xzf publisher.tar.gz mcp-publisher
+          cat > server.json <<'MANIFEST'
+          {
+            "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+            "name": "io.github.RozoAI/can-i-pay-with-crypto",
+            "title": "Can I Pay With Crypto?",
+            "description": "Look up documented merchant payment methods by asset and network, with sources and review dates.",
+            "version": "1.0.0",
+            "remotes": [
+              {
+                "type": "streamable-http",
+                "url": "https://compatibility.rozo.ai/mcp"
+              }
+            ],
+            "websiteUrl": "https://compatibility.rozo.ai",
+            "repository": {
+              "url": "https://github.com/RozoAI/can-i-pay-with-crypto",
+              "source": "github"
+            }
+          }
+          MANIFEST
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
