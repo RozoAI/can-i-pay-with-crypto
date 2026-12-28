@@ -6,6 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
+        A name and a website are enough. Everything else is optional and speeds up the review.
         This issue is public. Leave out personal details, account details, order numbers and payment links.
         We check the merchant's own page before we list it. Submitting does not guarantee a listing.
   - type: input
@@ -29,14 +30,14 @@ body:
       description: A public page on the merchant's own website.
       placeholder: "https://example.com/help/crypto"
     validations:
-      required: true
+      required: false
   - type: input
     id: coins
     attributes:
       label: Coins and networks
       placeholder: "USDC (Base), BTC (Lightning)"
     validations:
-      required: true
+      required: false
   - type: input
     id: gateway
     attributes:
@@ -50,14 +51,14 @@ body:
       label: Countries
       placeholder: "Worldwide, or a list of countries"
     validations:
-      required: true
+      required: false
   - type: input
     id: products
     attributes:
       label: Products
       placeholder: "Web hosting, domains"
     validations:
-      required: true
+      required: false
   - type: input
     id: limits
     attributes:
@@ -71,7 +72,7 @@ body:
       label: Request
       placeholder: "Add a listing, update a listing or nominate a payment route"
     validations:
-      required: true
+      required: false
   - type: input
     id: role
     attributes:
