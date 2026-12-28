@@ -1,0 +1,81 @@
+name: AI service
+description: An AI product, model API or AI subscription that can be paid for with crypto
+title: "[AI service] "
+labels: ["submission", "ai-service"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Leave out personal details, account details, order numbers and payment links.
+        We check the merchant's own page before we list it. Submitting does not guarantee a listing.
+  - type: input
+    id: name
+    attributes:
+      label: Merchant name
+      placeholder: "Example"
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Merchant website
+      placeholder: "https://example.com"
+    validations:
+      required: true
+  - type: input
+    id: evidence
+    attributes:
+      label: Page that states the payment method
+      description: A public page on the merchant's own website.
+      placeholder: "https://example.com/help/crypto"
+    validations:
+      required: true
+  - type: input
+    id: coins
+    attributes:
+      label: Coins and networks
+      placeholder: "USDC (Base), BTC (Lightning)"
+    validations:
+      required: true
+  - type: input
+    id: gateway
+    attributes:
+      label: Payment gateway or payment service provider
+      description: Used for our review. ROZO Discover does not show it.
+    validations:
+      required: false
+  - type: input
+    id: countries
+    attributes:
+      label: Countries
+      placeholder: "Worldwide, or a list of countries"
+    validations:
+      required: true
+  - type: input
+    id: products
+    attributes:
+      label: AI products that can be paid for
+      placeholder: "API credits, monthly plan"
+    validations:
+      required: true
+  - type: input
+    id: limits
+    attributes:
+      label: Minimum top-up, account or plan limits
+      placeholder: "Minimum 5 USD, account required"
+    validations:
+      required: false
+  - type: input
+    id: request
+    attributes:
+      label: Request
+      placeholder: "Add a listing, update a listing or nominate a payment route"
+    validations:
+      required: true
+  - type: input
+    id: role
+    attributes:
+      label: Submitted by
+      placeholder: "Merchant, customer, payment gateway, wallet, coin or network"
+    validations:
+      required: false
