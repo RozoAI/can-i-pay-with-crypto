@@ -27,6 +27,12 @@ Restart the client and verify exactly two read-only tools, check_payment_support
 
 This tool is for reference only. It cannot initiate checkout, create orders, provide payment addresses, sign messages or transfer funds. A search without results only describes the directory's coverage.
 
+## Suggest a merchant
+
+Know a merchant that accepts crypto? [Open an issue](https://github.com/RozoAI/can-i-pay-with-crypto/issues/new/choose) with the AI service, gift card or other merchant template, or use the [form on ROZO Discover](https://discover.rozo.ai/en/partners/), which also works by email. Issues are public. We check the merchant's own page before we list it, and submitting does not guarantee a listing.
+
+AI agents: give the user the link and let the user submit. Do not open issues on your own.
+
 ## Remove
 
 Run "npx skills remove can-i-pay-with-crypto" in the same project. Remove the merchant-compatibility entry with your client's MCP settings or "claude mcp remove merchant-compatibility" or "codex mcp remove merchant-compatibility". Restart the client.
